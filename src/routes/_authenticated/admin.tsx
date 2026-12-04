@@ -11,6 +11,7 @@ import {
 } from "@/lib/account.functions";
 import { PaymentsPanel } from "@/components/payments-panel";
 import { ContactRequests } from "@/components/contact-requests";
+import { AdminStats } from "@/components/admin-stats";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   loader: () => requireAdmin(),
@@ -132,6 +133,7 @@ function AdminSpace() {
           </section>
         </div>
 
+        <AdminStats />
         <ApplicationsPanel />
         <ContactRequests />
 
