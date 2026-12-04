@@ -28,3 +28,5 @@ Browser agent registrations live in the visible screen component and expose only
 Keep TanStack Start as the framework; select Nitro's Vercel preset only when VERCEL=1 and disable Vercel framework autodetection, so external deployment does not replace the existing Lovable runtime or discard server functions.
 
 Support requests use authenticated, validated server writes with caller-scoped RLS and an admin read surface; professional applications stay in the existing application workflow to avoid duplicating decisions.
+
+Private API keys live only in project secrets read via process.env inside server functions/routes; never VITE_-prefixed or returned to the client, because the user requires all keys server-side.
