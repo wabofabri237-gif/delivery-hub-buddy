@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logoIcon from "@/assets/shop-crew-hub-icon.png";
+import logoIcon from "@/assets/shop-crew-hub-icon.webp";
 
 export function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (

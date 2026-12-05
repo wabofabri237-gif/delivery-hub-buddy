@@ -11,7 +11,7 @@ import {
   Sparkles,
   ArrowRight,
 } from "lucide-react";
-import brandArtwork from "@/assets/shop-crew-hub-logo.png";
+import brandArtwork from "@/assets/shop-crew-hub-logo.webp";
 import marketplaceCover from "@/assets/marketplace-cover.jpg";
 import { CategoryGrid } from "@/components/category-grid";
 import { ProductCard, type CatalogProduct } from "@/components/product-card";
