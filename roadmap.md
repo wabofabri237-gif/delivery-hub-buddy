@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Corriger l’accès web et l’application installée : ancienne adresse publique indisponible, nouvelle adresse à publier puis réinstaller sur le téléphone.
 - [x] Enregistrer les messages de contact et assistance, visibles dans l’administration, sans changer les candidatures vendeur/livreur existantes.
 - [ ] Activer les notifications e-mail pour contact et candidatures : domaine d’envoi appartenant au propriétaire non configuré.
 - [x] Tester le retour avec une session autorisée : compte, rechargement et destination Mes commandes, sans erreur navigateur.

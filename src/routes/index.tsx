@@ -42,10 +42,10 @@ export const Route = createFileRoute("/")({
         content: "Achetez sur Shop Crew Hub et faites-vous livrer à domicile au Cameroun.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://delivery-hub-buddy.lovable.app/" },
+      { property: "og:url", content: "https://shop-crew-hup.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://delivery-hub-buddy.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://shop-crew-hup.lovable.app/" }],
   }),
   errorComponent: () => (
     <div className="min-h-screen">

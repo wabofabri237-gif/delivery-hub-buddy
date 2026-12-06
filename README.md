@@ -4,7 +4,7 @@ Je  veux créer un dising pour un marketplace espace client espace administrateu
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://delivery-hub-buddy.lovable.app
+**Live app**: https://shop-crew-hup.lovable.app
 
 ## Build with Lovable
 
