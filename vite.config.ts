@@ -37,8 +37,8 @@ export default defineConfig({
         ],
         manifest: {
           id: "/",
-          name: "SokoMarket",
-          short_name: "SokoMarket",
+          name: "Shop Crew Hub",
+          short_name: "Shop Crew Hub",
           description:
             "Marketplace multi-vendeurs : catalogue, boutiques, paiement mobile money et suivi de livraison en temps réel.",
           lang: "fr",
@@ -64,7 +64,7 @@ export default defineConfig({
         workbox: {
           globDirectory: "dist/client",
           globPatterns: ["**/*.{js,css,html,png,jpg,jpeg,svg,webp,woff2}"],
-          navigateFallback: "/offline.html",
+          navigateFallback: null,
           navigateFallbackDenylist: [/^\/~oauth/, /^\/api\//, /^\/_serverFn\//, /^\/mcp/, /^\/\.well-known\//, /^\/\.lovable\/oauth\//, /^\/auth/],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
@@ -75,8 +75,7 @@ export default defineConfig({
               handler: "NetworkFirst",
               options: {
                 cacheName: "html-navigations",
-                networkTimeoutSeconds: 5,
-                expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 },
+                                expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 },
               },
             },
             {
