@@ -92,6 +92,12 @@ function PublicShopPage() {
           <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {products.map((p) => (
               <li key={p.id} className="panel overflow-hidden">
+                <Link
+                  to="/produit/$id"
+                  params={{ id: p.id }}
+                  aria-label={`Voir la fiche de ${p.name}`}
+                  className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                >
                 <div className="aspect-square bg-surface/60">
                   {p.image_url && (
                     <img
@@ -111,6 +117,7 @@ function PublicShopPage() {
                     {p.stock > 0 ? `${p.stock} en stock` : "Rupture de stock"}
                   </p>
                 </div>
+                </Link>
               </li>
             ))}
           </ul>
