@@ -32,3 +32,5 @@ Support requests use authenticated, validated server writes with caller-scoped R
 Private API keys live only in project secrets read via process.env inside server functions/routes; never VITE_-prefixed or returned to the client, because the user requires all keys server-side.
 
 Seller product photos use the native file picker and authenticated, signature-validated uploads to private storage; a public photo route serves only exact images linked to published products in active shops, preserving storage privacy and stable catalogue URLs.
+
+Role checks in public.has_role allow only the caller's own identity, verified administrators, or the trusted service role; inspect administrator membership directly inside the definer to avoid recursive RLS checks.
