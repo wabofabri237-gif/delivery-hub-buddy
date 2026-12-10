@@ -1,0 +1,1 @@
+ALTER POLICY "seller_product_photos_insert" ON storage.objects WITH CHECK (bucket_id = 'product-photos' AND (storage.foldername(storage.objects.name))[1] = (select auth.uid())::text AND EXISTS (SELECT 1 FROM public.shops s WHERE s.owner_id = (select auth.uid()) AND s.is_active AND s.id::text = (storage.foldername(storage.objects.name))[2]));

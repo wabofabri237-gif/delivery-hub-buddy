@@ -23,7 +23,10 @@ export const uploadProductPhoto = createServerFn({ method: "POST" })
     const file = `${crypto.randomUUID()}.${extension}`;
     const path = `${context.userId}/${shop.id}/${file}`;
     const { error } = await context.supabase.storage.from("product-photos").upload(path, bytes, { contentType: photo.type, upsert: false });
-    if (error) throw new Error("Importation impossible. Vérifiez votre connexion et réessayez.");
+    if (error) {
+      console.error("Product photo upload failed", { message: error.message });
+      throw new Error("Importation impossible. Vérifiez votre connexion et réessayez.");
+    }
     return { url: `/api/public/product-photo/${path}`, path };
   });
 
@@ -35,4 +38,17 @@ export const discardProductPhoto = createServerFn({ method: "POST" })
     const { error } = await context.supabase.storage.from("product-photos").remove([data.path]);
     if (error) throw new Error("Suppression de la photo impossible.");
     return { ok: true };
+  });
+
+export const getOwnPhotoPreview = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { url: string }) => input)
+  .handler(async ({ data, context }) => {
+    const prefix = `/api/public/product-photo/${context.userId}/`;
+    if (!data.url.startsWith(prefix) || data.url.includes("..")) throw new Error("Photo inaccessible.");
+    const path = data.url.replace("/api/public/product-photo/", "");
+    const { data: signed, error } = await context.supabase.storage.from("product-photos").createSignedUrl(path, 300);
+    if (error || !signed) throw new Error("Aperçu indisponible.");
+    const url = new URL(signed.signedUrl);
+    return { url: `${import.meta.env['VITE_SUPABASE_URL']}${url.pathname}${url.search}` };
   });
