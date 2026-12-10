@@ -31,6 +31,7 @@ import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as BoutiqueSlugRouteImport } from './routes/boutique.$slug'
 import { Route as ProduitIdRouteImport } from './routes/produit.$id'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as ApiPublicProductPhotoOwnerShopFileRouteImport } from './routes/api/public/product-photo/$owner/$shop/$file'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -143,6 +144,12 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicProductPhotoOwnerShopFileRoute =
+  ApiPublicProductPhotoOwnerShopFileRouteImport.update({
+    id: '/api/public/product-photo/$owner/$shop/$file',
+    path: '/api/public/product-photo/$owner/$shop/$file',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -166,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/boutique/$slug': typeof BoutiqueSlugRoute
   '/produit/$id': typeof ProduitIdRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/product-photo/$owner/$shop/$file': typeof ApiPublicProductPhotoOwnerShopFileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -189,6 +197,7 @@ export interface FileRoutesByTo {
   '/boutique/$slug': typeof BoutiqueSlugRoute
   '/produit/$id': typeof ProduitIdRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/product-photo/$owner/$shop/$file': typeof ApiPublicProductPhotoOwnerShopFileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -214,6 +223,7 @@ export interface FileRoutesById {
   '/boutique/$slug': typeof BoutiqueSlugRoute
   '/produit/$id': typeof ProduitIdRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/product-photo/$owner/$shop/$file': typeof ApiPublicProductPhotoOwnerShopFileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/boutique/$slug'
     | '/produit/$id'
     | '/.lovable/oauth/consent'
+    | '/api/public/product-photo/$owner/$shop/$file'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -262,6 +273,7 @@ export interface FileRouteTypes {
     | '/boutique/$slug'
     | '/produit/$id'
     | '/.lovable/oauth/consent'
+    | '/api/public/product-photo/$owner/$shop/$file'
   id:
     | '__root__'
     | '/'
@@ -286,6 +298,7 @@ export interface FileRouteTypes {
     | '/boutique/$slug'
     | '/produit/$id'
     | '/.lovable/oauth/consent'
+    | '/api/public/product-photo/$owner/$shop/$file'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -305,6 +318,7 @@ export interface RootRouteChildren {
   BoutiqueSlugRoute: typeof BoutiqueSlugRoute
   ProduitIdRoute: typeof ProduitIdRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicProductPhotoOwnerShopFileRoute: typeof ApiPublicProductPhotoOwnerShopFileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -463,6 +477,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/product-photo/$owner/$shop/$file': {
+      id: '/api/public/product-photo/$owner/$shop/$file'
+      path: '/api/public/product-photo/$owner/$shop/$file'
+      fullPath: '/api/public/product-photo/$owner/$shop/$file'
+      preLoaderRoute: typeof ApiPublicProductPhotoOwnerShopFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -513,6 +534,8 @@ const rootRouteChildren: RootRouteChildren = {
   BoutiqueSlugRoute: BoutiqueSlugRoute,
   ProduitIdRoute: ProduitIdRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicProductPhotoOwnerShopFileRoute:
+    ApiPublicProductPhotoOwnerShopFileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

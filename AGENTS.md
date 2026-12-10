@@ -30,3 +30,5 @@ Keep TanStack Start as the framework; select Nitro's Vercel preset only when VER
 Support requests use authenticated, validated server writes with caller-scoped RLS and an admin read surface; professional applications stay in the existing application workflow to avoid duplicating decisions.
 
 Private API keys live only in project secrets read via process.env inside server functions/routes; never VITE_-prefixed or returned to the client, because the user requires all keys server-side.
+
+Seller product photos use the native file picker and authenticated, signature-validated uploads to private storage; a public photo route serves only exact images linked to published products in active shops, preserving storage privacy and stable catalogue URLs.

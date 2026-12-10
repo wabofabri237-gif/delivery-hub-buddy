@@ -1,0 +1,3 @@
+CREATE POLICY "seller_product_photos_insert" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'product-photos' AND (storage.foldername(name))[1] = (select auth.uid())::text AND EXISTS (SELECT 1 FROM public.shops s WHERE s.owner_id = (select auth.uid()) AND s.is_active AND s.id::text = (storage.foldername(name))[2]));
+CREATE POLICY "seller_product_photos_select" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'product-photos' AND (storage.foldername(name))[1] = (select auth.uid())::text);
+CREATE POLICY "seller_product_photos_delete" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'product-photos' AND (storage.foldername(name))[1] = (select auth.uid())::text);

@@ -4,6 +4,9 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Store, Package, ClipboardList, Plus, Trash2, Pencil, ExternalLink, Clock } from "lucide-react";
 import { SpaceNav } from "@/components/space-nav";
+import { Button } from "@/components/ui/button";
+import { ProductPhotoPicker } from "@/components/product-photo-picker";
+import { uploadProductPhoto, discardProductPhoto } from "@/lib/product-photo.functions";
 import { formatFcfa } from "@/lib/marketplace-data";
 import {
   ORDER_STATUSES,
@@ -203,6 +206,7 @@ function ProductsPanel({ products }: { products: ProductRow[] }) {
 
       {editing && (
         <ProductForm
+          key={editing === "new" ? "new" : editing.id}
           product={editing === "new" ? null : editing}
           onDone={() => setEditing(null)}
         />
@@ -259,13 +263,23 @@ function ProductForm({
   onDone: () => void;
 }) {
   const save = useServerFn(saveProduct);
+  const upload = useServerFn(uploadProductPhoto);
+  const discard = useServerFn(discardProductPhoto);
   const queryClient = useQueryClient();
   const [error, setError] = useState<string | null>(null);
+  const [photo, setPhoto] = useState<File | null>(null);
 
   const mutation = useMutation({
-    mutationFn: (form: HTMLFormElement) => {
+    mutationFn: async (form: HTMLFormElement) => {
       const fd = new FormData(form);
-      return save({
+      let imported: { url: string; path: string } | null = null;
+      if (photo) {
+        const imageData = new FormData();
+        imageData.set("photo", photo);
+        imported = await upload({ data: imageData });
+      }
+      try {
+        return await save({
         data: {
           ...(product ? { id: product.id } : {}),
           name: String(fd.get("name") ?? ""),
@@ -273,10 +287,14 @@ function ProductForm({
           price: Number(fd.get("price") ?? 0),
           category: String(fd.get("category") ?? "Autre"),
           stock: Number(fd.get("stock") ?? 0),
-          image_url: String(fd.get("image_url") ?? ""),
+          image_url: imported?.url ?? product?.image_url ?? "",
           is_published: fd.get("is_published") === "on",
         },
       });
+      } catch (e) {
+        if (imported) await discard({ data: { path: imported.path } }).catch(() => {});
+        throw e;
+      }
     },
     onSuccess: async () => {
       setError(null);
@@ -331,11 +349,7 @@ function ProductForm({
           ))}
         </select>
       </label>
-      <Field
-        name="image_url"
-        label="Lien de l'image (optionnel)"
-        defaultValue={product?.image_url ?? ""}
-      />
+      <ProductPhotoPicker file={photo} existingUrl={product?.image_url ?? null} disabled={mutation.isPending} onChange={setPhoto} />
       <label className="flex items-center gap-2 text-xs">
         <input
           type="checkbox"
@@ -346,23 +360,23 @@ function ProductForm({
         Publier sur ma page boutique
       </label>
 
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
 
       <div className="flex gap-2 pt-1">
-        <button
+        <Button
           type="submit"
           disabled={mutation.isPending}
-          className="mint-surface glow min-h-11 rounded-lg px-4 text-sm font-semibold disabled:opacity-60"
         >
-          Enregistrer
-        </button>
-        <button
+          {mutation.isPending ? "Enregistrement…" : "Enregistrer"}
+        </Button>
+        <Button
           type="button"
+          variant="outline"
           onClick={onDone}
-          className="min-h-11 rounded-lg border border-border bg-surface px-4 text-sm"
+          disabled={mutation.isPending}
         >
           Annuler
-        </button>
+        </Button>
       </div>
     </form>
   );
