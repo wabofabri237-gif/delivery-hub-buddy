@@ -109,6 +109,19 @@ function ClientSpace() {
     setQuery(searchParams.q ?? "");
   }, [searchParams.q]);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".storefront > section:not(:first-child)").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   const tabs = useMemo(() => ["Tout", ...categories], [categories]);
 
   const visible = useMemo(() => {
@@ -134,10 +147,10 @@ function ClientSpace() {
     <div className="min-h-screen">
       <SpaceNav />
 
-      <main className="mx-auto max-w-6xl px-4 pb-24">
+      <main className="storefront mx-auto max-w-6xl px-4 pb-24">
         <section className="relative -mx-4 overflow-hidden bg-market-cover text-market-ink sm:mx-0 sm:mt-6" aria-label="Shop Crew Hub">
           <img src={marketplaceCover} alt="Sélection illustrée d’articles : téléphone, chaussures, beauté, mode et alimentation" width={1536} height={1024} className="absolute inset-0 h-full w-full object-cover object-left sm:object-center" fetchPriority="high" />
-          <div className="relative max-w-xl px-5 py-10 sm:px-9 sm:py-14 lg:py-16">
+          <div className="market-intro relative max-w-xl px-5 py-10 sm:px-9 sm:py-14 lg:py-16">
             <span className="inline-flex items-center gap-2 text-xs font-semibold text-market-subtle"><Truck className="h-4 w-4" aria-hidden /> Votre marketplace au Cameroun</span>
             <h1 className="mt-5 text-3xl font-bold sm:text-5xl">Shop Crew Hub</h1>
             <p className="mt-4 max-w-80 font-display text-xl font-semibold leading-snug sm:max-w-sm sm:text-2xl">Tout ce dont vous avez besoin, au même endroit.</p>
@@ -204,7 +217,7 @@ function ClientSpace() {
                   <Link
                     to="/boutique/$slug"
                     params={{ slug: s.slug }}
-                    className="flex items-center gap-3 rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary"
+                    className="market-tile flex items-center gap-3 rounded-lg border border-border bg-card p-5 hover:border-primary"
                   >
                     <span className="mint-surface grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-lg font-display text-sm font-bold">
                       {s.logo_url ? (

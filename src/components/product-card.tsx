@@ -21,7 +21,7 @@ export function ProductCard({ p }: { p: CatalogProduct }) {
     window.setTimeout(() => setAdded(false), 1600);
   }
   return (
-    <li className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/60">
+    <li className="market-tile group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card hover:border-primary/60">
       <Link to="/produit/$id" params={{ id: p.id }} className="relative grid aspect-square place-items-center overflow-hidden bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         {p.image_url ? <img src={p.image_url} alt={p.name} width={480} height={480} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105" /> : <Package className="h-12 w-12 text-muted-foreground" aria-hidden />}
         {p.stock <= 0 && <span className="absolute left-2 top-2 rounded bg-background/90 px-2 py-1 text-xs text-muted-foreground">Rupture de stock</span>}

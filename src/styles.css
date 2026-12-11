@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system — "Menthe Néon" marketplace
- * Deep navy surfaces, mint neon accents. Space Grotesk headings / DM Sans body.
+ * Design system — bright marketplace with emerald, coral and gold accents.
+ * Space Grotesk headings / DM Sans body.
  * All colors in oklch. Never hardcode colors in components.
  */
 
@@ -55,10 +55,51 @@
 }
 
 :root {
+  --radius: 0.5rem;
+  --market-cover: oklch(0.975 0.009 155);
+  --market-ink: oklch(0.24 0.03 255);
+  --market-subtle: oklch(0.43 0.025 255);
+  --background: oklch(0.985 0.003 155);
+  --foreground: oklch(0.24 0.03 255);
+  --surface: oklch(0.96 0.013 155);
+  --surface-foreground: var(--foreground);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.49 0.13 154);
+  --primary-foreground: oklch(1 0 0);
+  --primary-glow: oklch(0.62 0.16 152);
+  --secondary: oklch(0.94 0.034 155);
+  --secondary-foreground: oklch(0.35 0.08 154);
+  --muted: oklch(0.95 0.008 255);
+  --muted-foreground: oklch(0.46 0.025 255);
+  --accent: oklch(0.94 0.035 155);
+  --accent-foreground: var(--secondary-foreground);
+  --destructive: oklch(0.54 0.19 25);
+  --destructive-foreground: oklch(1 0 0);
+  --warning: oklch(0.5 0.105 75);
+  --warning-foreground: oklch(1 0 0);
+  --border: oklch(0.89 0.014 155);
+  --input: oklch(0.94 0.008 155);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: oklch(0.5 0.13 240);
+  --chart-3: var(--warning);
+  --chart-4: oklch(0.5 0.12 185);
+  --chart-5: var(--destructive);
+  --gradient-hero: linear-gradient(120deg, var(--background), var(--surface));
+  --gradient-mint: linear-gradient(120deg, var(--primary), var(--primary-glow));
+  --shadow-glow: 0 8px 24px -12px color-mix(in oklab, var(--primary) 35%, transparent);
+  --shadow-panel: 0 4px 18px -10px color-mix(in oklab, var(--foreground) 16%, transparent);
+  --shadow-lift: 0 12px 28px -14px color-mix(in oklab, var(--foreground) 25%, transparent);
+}
+
+.dark {
   --market-cover: oklch(0.955 0.009 255);
   --market-ink: oklch(0.2 0.025 255);
   --market-subtle: oklch(0.4 0.02 255);
-  --radius: 0.875rem;
+  --radius: 0.5rem;
   --background: oklch(0.15 0.028 255);
   --foreground: oklch(0.97 0.004 240);
   --surface: oklch(0.2 0.03 255);
@@ -163,4 +204,52 @@
       transparent 1px
     );
   background-size: 56px 56px;
+}
+
+.storefront h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 20px;
+  margin-right: 10px;
+  border-radius: 2px;
+  background: var(--primary);
+  vertical-align: -2px;
+}
+
+.market-tile {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .market-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+  .market-tile:hover svg {
+    transition: transform 220ms ease;
+    transform: translateY(-2px);
+  }
+  .storefront section.is-visible {
+    animation: market-arrive 650ms ease both;
+  }
+  .market-intro > * {
+    animation: market-arrive 700ms ease both;
+  }
+  .market-intro > :nth-child(2) { animation-delay: 80ms; }
+  .market-intro > :nth-child(3) { animation-delay: 160ms; }
+  .market-intro > :nth-child(4) { animation-delay: 240ms; }
+  .market-intro > :nth-child(5) { animation-delay: 320ms; }
+  .market-intro a:hover svg { transform: translateX(3px); }
+  .market-intro a svg { transition: transform 200ms ease; }
+}
+
+@keyframes market-arrive {
+  from { opacity: 0.3; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .market-tile { transition: none; }
 }

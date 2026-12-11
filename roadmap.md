@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Éclaircir l’interface et animer l’accueil, les catégories et les cartes sans modifier les achats, paiements ou livraisons.
 - [x] Importer les photos des produits depuis la galerie du téléphone et vérifier leur publication dans la boutique.
 - [ ] Corriger l’accès web et l’application installée : ancienne adresse publique indisponible, nouvelle adresse à publier puis réinstaller sur le téléphone.
 - [x] Enregistrer les messages de contact et assistance, visibles dans l’administration, sans changer les candidatures vendeur/livreur existantes.
