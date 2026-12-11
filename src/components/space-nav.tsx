@@ -11,6 +11,7 @@ import {
   Search,
   MapPin,
   LayoutGrid,
+  PackageSearch,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/lib/cart";
@@ -54,7 +55,7 @@ export function SpaceNav() {
   function submitSearch(e: React.FormEvent) {
     e.preventDefault();
     const q = term.trim();
-    navigate({ to: "/", search: q ? { q } : {} });
+    navigate({ to: "/produits", search: q ? { q } : {} });
   }
 
   return (
@@ -145,7 +146,8 @@ export function SpaceNav() {
 
         <nav aria-label="Explorer Shop Crew Hub" className="mt-3 flex items-center gap-1 overflow-x-auto border-t border-border pt-3 pb-0.5">
           <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "text-primary bg-primary/10" }}>Accueil</Link></Button>
-          <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/categories" activeProps={{ className: "text-primary bg-primary/10" }}><LayoutGrid aria-hidden />Catégories</Link></Button>
+          <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/categories" search={{}} activeProps={{ className: "text-primary bg-primary/10" }}><LayoutGrid aria-hidden />Catégories</Link></Button>
+          <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/produits" search={{}} activeProps={{ className: "text-primary bg-primary/10" }}><PackageSearch aria-hidden />Produits</Link></Button>
           <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/boutiques" activeProps={{ className: "text-primary bg-primary/10" }}><Store aria-hidden />Boutiques</Link></Button>
           <span className="mx-2 h-5 shrink-0 border-l border-border" aria-hidden />
           {spaces.map(({ to, label, icon: Icon }) => (

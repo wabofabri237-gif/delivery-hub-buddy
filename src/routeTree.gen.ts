@@ -20,6 +20,7 @@ import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PanierRouteImport } from './routes/panier'
+import { Route as ProduitsRouteImport } from './routes/produits'
 import { Route as SecuriteRouteImport } from './routes/securite'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -85,6 +86,11 @@ const McpRoute = McpRouteImport.update({
 const PanierRoute = PanierRouteImport.update({
   id: '/panier',
   path: '/panier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProduitsRoute = ProduitsRouteImport.update({
+  id: '/produits',
+  path: '/produits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SecuriteRoute = SecuriteRouteImport.update({
@@ -162,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/confidentialite': typeof ConfidentialiteRoute
   '/mcp': typeof McpRoute
   '/panier': typeof PanierRoute
+  '/produits': typeof ProduitsRoute
   '/securite': typeof SecuriteRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -186,6 +193,7 @@ export interface FileRoutesByTo {
   '/confidentialite': typeof ConfidentialiteRoute
   '/mcp': typeof McpRoute
   '/panier': typeof PanierRoute
+  '/produits': typeof ProduitsRoute
   '/securite': typeof SecuriteRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -212,6 +220,7 @@ export interface FileRoutesById {
   '/confidentialite': typeof ConfidentialiteRoute
   '/mcp': typeof McpRoute
   '/panier': typeof PanierRoute
+  '/produits': typeof ProduitsRoute
   '/securite': typeof SecuriteRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -238,6 +247,7 @@ export interface FileRouteTypes {
     | '/confidentialite'
     | '/mcp'
     | '/panier'
+    | '/produits'
     | '/securite'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -262,6 +272,7 @@ export interface FileRouteTypes {
     | '/confidentialite'
     | '/mcp'
     | '/panier'
+    | '/produits'
     | '/securite'
     | '/.well-known/oauth-protected-resource'
     | '/admin'
@@ -287,6 +298,7 @@ export interface FileRouteTypes {
     | '/confidentialite'
     | '/mcp'
     | '/panier'
+    | '/produits'
     | '/securite'
     | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
@@ -313,6 +325,7 @@ export interface RootRouteChildren {
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   McpRoute: typeof McpRoute
   PanierRoute: typeof PanierRoute
+  ProduitsRoute: typeof ProduitsRoute
   SecuriteRoute: typeof SecuriteRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BoutiqueSlugRoute: typeof BoutiqueSlugRoute
@@ -398,6 +411,13 @@ declare module '@tanstack/react-router' {
       path: '/panier'
       fullPath: '/panier'
       preLoaderRoute: typeof PanierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produits': {
+      id: '/produits'
+      path: '/produits'
+      fullPath: '/produits'
+      preLoaderRoute: typeof ProduitsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/securite': {
@@ -528,6 +548,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConfidentialiteRoute: ConfidentialiteRoute,
   McpRoute: McpRoute,
   PanierRoute: PanierRoute,
+  ProduitsRoute: ProduitsRoute,
   SecuriteRoute: SecuriteRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,

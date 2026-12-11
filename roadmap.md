@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Séparer l’accueil, les catégories, les produits publiés et les boutiques avec une navigation dédiée.
 - [x] Éclaircir l’interface et animer l’accueil, les catégories et les cartes sans modifier les achats, paiements ou livraisons.
 - [x] Importer les photos des produits depuis la galerie du téléphone et vérifier leur publication dans la boutique.
 - [ ] Corriger l’accès web et l’application installée : ancienne adresse publique indisponible, nouvelle adresse à publier puis réinstaller sur le téléphone.

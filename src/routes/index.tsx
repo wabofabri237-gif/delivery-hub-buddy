@@ -1,8 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import {
-  Search,
-  SlidersHorizontal,
   Truck,
   ShieldCheck,
   BadgeCheck,
@@ -23,8 +21,6 @@ import { useWebMCP } from "use-webmcp-tool";
 import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 export const Route = createFileRoute("/")({
-  validateSearch: (search: Record<string, unknown>) =>
-    typeof search["q"] === "string" && search["q"] ? { q: search["q"] } : {},
   loader: async () => {
     const [catalog, shops] = await Promise.all([listPublicCatalog(), listPublicShops()]);
     return { ...catalog, shops };
@@ -100,14 +96,7 @@ function ClientSpace() {
     categories: string[];
     shops: PublicShop[];
   };
-  const { products, categories, shops } = data;
-  const searchParams = Route.useSearch();
-  const [category, setCategory] = useState("Tout");
-  const [query, setQuery] = useState(searchParams.q ?? "");
-
-  useEffect(() => {
-    setQuery(searchParams.q ?? "");
-  }, [searchParams.q]);
+  const { products, shops } = data;
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
@@ -122,25 +111,14 @@ function ClientSpace() {
     return () => observer.disconnect();
   }, []);
 
-  const tabs = useMemo(() => ["Tout", ...categories], [categories]);
-
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return products.filter(
-      (p) =>
-        (category === "Tout" || p.category === category) &&
-        (q === "" || p.name.toLowerCase().includes(q) || p.shop_name.toLowerCase().includes(q)),
-    );
-  }, [products, category, query]);
+  const nouveautes = useMemo(() => products.slice(0, 4), [products]);
 
   useWebMCP({
-    name: "read_visible_catalog",
-    description: "Lire les produits du catalogue actuellement affiché, en respectant la recherche et le filtre actifs.",
+    name: "read_home_products",
+    description: "Lire les quatre nouveautés actuellement présentées sur la page d’accueil.",
     annotations: { readOnlyHint: true, untrustedContentHint: true },
-    execute: () => runWebMCPTool("read_visible_catalog", () => visible.length ? visible.map((p) => `${p.id}: ${p.name} — ${p.price} FCFA — ${p.shop_name} — ${p.stock} en stock`).join("\n") : "Aucun produit dans le catalogue affiché."),
+    execute: () => runWebMCPTool("read_home_products", () => nouveautes.length ? nouveautes.map((p) => `${p.id}: ${p.name} — ${p.price} FCFA — ${p.shop_name} — ${p.stock} en stock`).join("\n") : "Aucun produit publié sur la page d’accueil."),
   });
-
-  const nouveautes = useMemo(() => products.slice(0, 8), [products]);
 
 
   return (
@@ -156,7 +134,7 @@ function ClientSpace() {
             <p className="mt-4 max-w-80 font-display text-xl font-semibold leading-snug sm:max-w-sm sm:text-2xl">Tout ce dont vous avez besoin, au même endroit.</p>
             <p className="mt-4 max-w-72 text-sm leading-relaxed text-market-subtle sm:max-w-80">Les boutiques de votre ville, réunies pour vos achats du quotidien.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild className="h-11"><a href="#catalogue">Commencer mes achats <ArrowRight aria-hidden /></a></Button>
+              <Button asChild className="h-11"><Link to="/produits" search={{}}>Voir tous les produits <ArrowRight aria-hidden /></Link></Button>
               <Button asChild variant="outline" className="h-11 border-market-subtle/25 bg-market-cover/80 text-market-ink hover:bg-market-cover hover:text-market-ink"><Link to="/vendeur"><Store aria-hidden />Devenir vendeur</Link></Button>
             </div>
           </div>
@@ -170,13 +148,13 @@ function ClientSpace() {
         </div>
 
         <section className="mt-9">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><SectionTitle title="Catégories populaires" /><Button asChild variant="link" className="px-0"><Link to="/categories">Toutes les catégories <ArrowRight aria-hidden /></Link></Button></div>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><SectionTitle title="Explorer par catégorie" hint="Choisissez un univers pour voir uniquement ses produits." /><Button asChild variant="link" className="px-0"><Link to="/categories">Toutes les catégories <ArrowRight aria-hidden /></Link></Button></div>
           <CategoryGrid products={products} />
         </section>
 
         {/* Nouveautés */}
         <section className="mt-10">
-          <SectionTitle title="Nouveautés" hint="Les derniers produits publiés par nos vendeurs." />
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><SectionTitle title="Nouveautés" hint="Un aperçu des derniers produits publiés." /><Button asChild variant="link" className="px-0"><Link to="/produits" search={{}}>Tous les produits <ArrowRight aria-hidden /></Link></Button></div>
           {nouveautes.length === 0 ? (
             <p className="mt-4 border-y border-border py-8 text-sm text-muted-foreground">
               Aucun produit publié pour le moment.
@@ -190,29 +168,16 @@ function ClientSpace() {
           )}
         </section>
 
-        <section className="mt-10 border-y border-border py-8">
-          <SectionTitle title="Produits populaires" />
-          <p className="mt-3 text-sm text-muted-foreground">Le classement des produits populaires n’est pas encore disponible.</p>
-        </section>
-        <section className="mt-10">
-          <SectionTitle title="Promotions" />
-          <p className="mt-4 border-y border-border py-8 text-sm text-muted-foreground">Aucune promotion en cours pour le moment.</p>
-        </section>
-        <section className="mt-10">
-          <SectionTitle title="Meilleures ventes" />
-          <p className="mt-3 text-sm text-muted-foreground">Le classement des meilleures ventes n’est pas encore disponible.</p>
-        </section>
-
         {/* Boutiques */}
         <section className="mt-10">
-          <div className="flex flex-wrap items-center justify-between gap-3"><SectionTitle title="Boutiques populaires" hint="Découvrez les boutiques actives. Le classement par popularité n’est pas encore disponible." /><Button asChild variant="link" className="px-0"><Link to="/boutiques">Toutes les boutiques <ArrowRight aria-hidden /></Link></Button></div>
+          <div className="flex flex-wrap items-center justify-between gap-3"><SectionTitle title="Boutiques à découvrir" hint="Un aperçu des boutiques actives sur Shop Crew Hub." /><Button asChild variant="link" className="px-0"><Link to="/boutiques">Toutes les boutiques <ArrowRight aria-hidden /></Link></Button></div>
           {shops.length === 0 ? (
             <p className="mt-4 border-y border-border py-8 text-sm text-muted-foreground">
               Aucune boutique active pour l'instant.
             </p>
           ) : (
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {shops.slice(0, 6).map((s) => (
+              {shops.slice(0, 3).map((s) => (
                 <li key={s.id}>
                   <Link
                     to="/boutique/$slug"
@@ -239,57 +204,6 @@ function ClientSpace() {
                     </span>
                   </Link>
                 </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        {/* Catalogue complet */}
-        <section className="mt-12 scroll-mt-24" id="catalogue">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:justify-between">
-            <h2 className="truncate text-xl font-bold">Catalogue</h2>
-            <span className="flex shrink-0 items-center gap-2 rounded-lg border border-border bg-surface/60 px-3 py-2 text-xs text-muted-foreground">
-              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden /> {visible.length} produits
-            </span>
-          </div>
-
-          <label className="mt-4 flex items-center gap-2 rounded-full border border-border bg-input/60 px-3 py-2.5">
-            <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher un produit, une boutique…"
-              aria-label="Rechercher dans le catalogue"
-              className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-            />
-          </label>
-
-          <div className="mt-4 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filtrer le catalogue">
-            {tabs.map((c) => (
-              <Button
-                key={c}
-                variant={c === category ? "default" : "outline"}
-                aria-pressed={c === category}
-                onClick={() => setCategory(c)}
-                className={
-                  c === category
-                    ? "h-11 shrink-0 text-xs font-semibold"
-                    : "h-11 shrink-0 text-xs text-muted-foreground"
-                }
-              >
-                {c}
-              </Button>
-            ))}
-          </div>
-
-          {visible.length === 0 ? (
-            <p className="panel mt-5 p-5 text-xs text-muted-foreground">
-              Aucun produit ne correspond à votre recherche.
-            </p>
-          ) : (
-            <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-              {visible.map((p) => (
-                <ProductCard key={p.id} p={p} />
               ))}
             </ul>
           )}
