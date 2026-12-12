@@ -7,6 +7,7 @@ import {
   type OrderStatus,
 } from "@/lib/vendor-shared";
 import { publicSupabase } from "@/lib/supabase-public.server";
+import { assertAppRole } from "./role-access.server";
 
 export type ProductInput = {
   id?: string;
@@ -32,6 +33,7 @@ export const getMyShop = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
+    await assertAppRole(supabase, userId, "vendeur");
 
     const { data: shop } = await supabase
       .from("shops")
@@ -65,6 +67,7 @@ export const updateMyShop = createServerFn({ method: "POST" })
     return input;
   })
   .handler(async ({ data, context }) => {
+    await assertAppRole(context.supabase, context.userId, "vendeur");
     const { error } = await context.supabase
       .from("shops")
       .update({
@@ -90,6 +93,7 @@ export const saveProduct = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
+    await assertAppRole(supabase, userId, "vendeur");
     const { data: shop } = await supabase
       .from("shops")
       .select("id, is_active")
@@ -123,6 +127,7 @@ export const deleteProduct = createServerFn({ method: "POST" })
     return input;
   })
   .handler(async ({ data, context }) => {
+    await assertAppRole(context.supabase, context.userId, "vendeur");
     const { error } = await context.supabase.from("products").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true as const };
@@ -136,6 +141,7 @@ export const updateOrderStatus = createServerFn({ method: "POST" })
     return input;
   })
   .handler(async ({ data, context }) => {
+    await assertAppRole(context.supabase, context.userId, "vendeur");
     // Vendors may only prepare or cancel; "en_route"/"livree" belong to the courier workflow.
     if (!VENDOR_SETTABLE_STATUSES.includes(data.status)) {
       throw new Error("Ce statut est géré par le livreur.");

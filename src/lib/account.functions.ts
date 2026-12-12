@@ -1,8 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { redirect } from "@tanstack/react-router";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { canAccessRole, type AppRole } from "./auth-rules";
 
-export type AppRole = "admin" | "client" | "vendeur" | "livreur";
+export type { AppRole } from "./auth-rules";
 
 export type ApplicationInput = {
   type: "vendeur" | "livreur";
@@ -32,6 +33,7 @@ export const getMyAccess = createServerFn({ method: "GET" })
       supabase.from("profiles").select("full_name, phone, city").eq("id", userId).maybeSingle(),
     ]);
 
+    if (roles.error || apps.error || profile.error) throw new Error("Impossible de charger vos accès. Réessayez.");
     return {
       userId,
       email: (context.claims as { email?: string } | undefined)?.email ?? null,
@@ -39,6 +41,18 @@ export const getMyAccess = createServerFn({ method: "GET" })
       applications: apps.data ?? [],
       profile: profile.data ?? null,
     };
+  });
+
+export const checkSpaceAccess = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { role: AppRole }) => {
+    if (!["client", "vendeur", "livreur", "admin"].includes(input.role)) throw new Error("Rôle invalide");
+    return input;
+  })
+  .handler(async ({ data, context }) => {
+    const { data: roles, error } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId);
+    if (error) throw new Error("Impossible de vérifier vos droits. Réessayez.");
+    return { allowed: canAccessRole((roles ?? []).map((row) => row.role), data.role) };
   });
 
 export const requireAdmin = createServerFn({ method: "GET" })

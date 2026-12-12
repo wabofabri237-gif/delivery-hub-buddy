@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { Minus, Plus, Trash2, ShoppingBag, ShieldCheck } from "lucide-react";
 import { SpaceNav } from "@/components/space-nav";
@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { formatFcfa } from "@/lib/marketplace-data";
 import { useCart } from "@/lib/cart";
 import { createOrders } from "@/lib/catalog.functions";
-import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth-context";
 
 export const Route = createFileRoute("/panier")({
   head: () => ({
@@ -42,7 +42,8 @@ function CartPage() {
   const cart = useCart();
   const navigate = useNavigate();
   const submit = useServerFn(createOrders);
-  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const { user, loading } = useAuth();
+  const signedIn = Boolean(user);
 
   const [form, setForm] = useState({
     customer_name: "",
@@ -51,10 +52,6 @@ function CartPage() {
     address: "",
     payment_method: "orange_money" as (typeof PAYMENTS)[number]["value"],
   });
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session)));
-  }, []);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -207,7 +204,7 @@ function CartPage() {
               ) : (
                 <button
                   onClick={() => mutation.mutate()}
-                  disabled={mutation.isPending}
+                  disabled={loading || mutation.isPending}
                   className="mint-surface glow mt-4 h-11 w-full rounded-lg text-sm font-semibold disabled:opacity-50"
                 >
                   {mutation.isPending ? "Envoi…" : "Confirmer la commande"}

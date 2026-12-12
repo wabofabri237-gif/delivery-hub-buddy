@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Auditer et corriger au minimum la connexion partagée, les accès par rôle, la déconnexion et la récupération du mot de passe ; vérifier les protections et les parcours réels.
 - [x] Vérifier les liens de catégories vers leurs produits, corriger le filtre partagé et contrôler navigation et clés privées sans changer les commandes.
 - [x] Séparer l’accueil, les catégories, les produits publiés et les boutiques avec une navigation dédiée.
 - [x] Éclaircir l’interface et animer l’accueil, les catégories et les cartes sans modifier les achats, paiements ou livraisons.

@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertAppRole } from "./role-access.server";
 
 type Rpc =
   | "confirm_order_payment"
@@ -35,6 +36,7 @@ export const getCourierBoard = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
+    await assertAppRole(supabase, userId, "livreur");
     const { data, error } = await supabase
       .from("orders")
       .select(`${ORDER_FIELDS}, shops(name, city, phone)`)
@@ -92,6 +94,7 @@ export const confirmReceipt = createServerFn({ method: "POST" })
 export const listPaymentsToVerify = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
+    await assertAppRole(context.supabase, context.userId, "admin");
     const { data, error } = await context.supabase
       .from("orders")
       .select(`${ORDER_FIELDS}, shops(name)`)

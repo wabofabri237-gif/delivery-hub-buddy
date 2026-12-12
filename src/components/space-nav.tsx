@@ -1,6 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Store,
   LayoutDashboard,
@@ -13,44 +12,22 @@ import {
   LayoutGrid,
   PackageSearch,
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth-context";
 import { useCart } from "@/lib/cart";
 import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 
 const spaces = [
-  { to: "/vendeur", label: "Vendeur", icon: Store },
-  { to: "/admin", label: "Admin", icon: LayoutDashboard },
-  { to: "/livreur", label: "Livreur", icon: Bike },
+  { to: "/vendeur", role: "vendeur", label: "Vendeur", icon: Store },
+  { to: "/admin", role: "admin", label: "Admin", icon: LayoutDashboard },
+  { to: "/livreur", role: "livreur", label: "Livreur", icon: Bike },
 ] as const;
 
 export function SpaceNav() {
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const [email, setEmail] = useState<string | null>(null);
+  const { user, roles, loading, signOut } = useAuth();
   const [term, setTerm] = useState("");
   const { count } = useCart();
-
-  useEffect(() => {
-    let active = true;
-    supabase.auth.getSession().then(({ data }) => {
-      if (active) setEmail(data.session?.user.email ?? null);
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      setEmail(session?.user.email ?? null);
-    });
-    return () => {
-      active = false;
-      sub.subscription.unsubscribe();
-    };
-  }, []);
-
-  async function signOut() {
-    await queryClient.cancelQueries();
-    queryClient.clear();
-    await supabase.auth.signOut();
-    navigate({ to: "/auth", search: { next: "/mon-compte" }, replace: true });
-  }
 
   function submitSearch(e: React.FormEvent) {
     e.preventDefault();
@@ -102,7 +79,7 @@ export function SpaceNav() {
               ) : null}
             </Link>
 
-            {email ? (
+            {user ? (
               <>
                 <Link
                   to="/mon-compte"
@@ -112,14 +89,14 @@ export function SpaceNav() {
                   <UserRound className="h-4 w-4" aria-hidden />
                 </Link>
                 <Button variant="ghost" size="icon"
-                  onClick={signOut}
+                  onClick={() => void signOut()}
                   aria-label="Se déconnecter"
                   className="grid h-9 w-9 place-items-center rounded-full border border-border bg-surface/70 text-muted-foreground"
                 >
                   <LogOut className="h-4 w-4" aria-hidden />
                 </Button>
               </>
-            ) : (
+            ) : loading ? <span className="text-xs text-muted-foreground" role="status">Connexion…</span> : (
               <Link
                 to="/auth"
                 search={{ next: "/mon-compte" }}
@@ -150,7 +127,7 @@ export function SpaceNav() {
           <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/produits" search={{}} activeProps={{ className: "text-primary bg-primary/10" }}><PackageSearch aria-hidden />Produits</Link></Button>
           <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/boutiques" activeProps={{ className: "text-primary bg-primary/10" }}><Store aria-hidden />Boutiques</Link></Button>
           <span className="mx-2 h-5 shrink-0 border-l border-border" aria-hidden />
-          {spaces.map(({ to, label, icon: Icon }) => (
+          {spaces.filter((space) => roles.includes(space.role)).map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
               to={to}

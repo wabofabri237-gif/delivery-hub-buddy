@@ -1,12 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { ShieldCheck } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { SpaceNav } from "@/components/space-nav";
 import { CourierBoard } from "@/components/courier-board";
-import { getMyAccess } from "@/lib/account.functions";
+import { getMyAccess, checkSpaceAccess } from "@/lib/account.functions";
 
 export const Route = createFileRoute("/_authenticated/livreur")({
+  loader: async () => {
+    const { allowed } = await checkSpaceAccess({ data: { role: "livreur" } });
+    if (!allowed) throw redirect({ to: "/mon-compte" });
+  },
   head: () => ({
     meta: [
       { title: "Espace livreur — Shop Crew Hub" },
@@ -16,6 +20,8 @@ export const Route = createFileRoute("/_authenticated/livreur")({
           "Espace livreur certifié Shop Crew Hub : courses assignées, itinéraires et gains.",
       },
       { property: "og:title", content: "Espace livreur — Shop Crew Hub" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         property: "og:description",
         content: "Accédez à vos courses après certification par l'administrateur.",

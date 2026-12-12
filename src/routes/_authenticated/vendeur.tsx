@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { checkSpaceAccess } from "@/lib/account.functions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -24,6 +25,10 @@ import {
 } from "@/lib/vendor.functions";
 
 export const Route = createFileRoute("/_authenticated/vendeur")({
+  loader: async () => {
+    const { allowed } = await checkSpaceAccess({ data: { role: "vendeur" } });
+    if (!allowed) throw redirect({ to: "/mon-compte" });
+  },
   head: () => ({
     meta: [
       { title: "Espace vendeur — Shop Crew Hub" },

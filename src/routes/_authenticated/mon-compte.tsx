@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_authenticated/mon-compte")({
           "Gérez votre compte Shop Crew Hub : rôles, demande de boutique vendeur et certification livreur.",
       },
       { property: "og:title", content: "Mon compte — Shop Crew Hub" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         property: "og:description",
         content: "Rôles, boutique vendeur et certification livreur sur Shop Crew Hub.",
