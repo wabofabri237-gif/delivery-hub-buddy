@@ -15,10 +15,20 @@ function normalize(value: string): string {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/\s+/g, " ");
 }
 
+export function resolveCategory(value: string) {
+  return MARKETPLACE_CATEGORIES.find((category) => category.slug === value || [category.name, ...category.aliases].some((name) => normalize(name) === normalize(value)));
+}
+
 export function matchesCategory(productCategory: string, slug: string): boolean {
-  const category = MARKETPLACE_CATEGORIES.find((c) => c.slug === slug);
+  const category = resolveCategory(slug);
   if (!category) return false;
   return [category.name, ...category.aliases].some((name) => normalize(name) === normalize(productCategory));
+}
+
+export function matchesCatalogCategory(productCategory: string, categoryValue?: string): boolean {
+  if (!categoryValue) return true;
+  const category = resolveCategory(categoryValue);
+  return category ? matchesCategory(productCategory, category.slug) : normalize(productCategory) === normalize(categoryValue);
 }
 
 export function filterCategoryProducts<T extends { category: string }>(products: T[], slug: string): T[] {

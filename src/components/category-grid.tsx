@@ -14,7 +14,7 @@ export function CategoryGrid({ products, selected }: { products: { category: str
         const count = products.filter((p) => matchesCategory(p.category, category.slug)).length;
         return (
           <li key={category.slug}>
-            <Link to="/categories" search={{ categorie: category.slug }} aria-current={selected === category.slug ? "page" : undefined}
+            <Link to="/produits" search={{ categorie: category.slug }} aria-current={selected === category.slug ? "page" : undefined}
               className={cn("market-tile group relative flex h-full min-h-36 flex-col items-start rounded-lg border border-border bg-card p-4 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", selected === category.slug && "border-primary bg-primary/5")}>
               <span className={cn("mb-3 grid h-11 w-11 place-items-center rounded-lg", tones[i % tones.length])}><Icon className="h-6 w-6" aria-hidden /></span>
               <span className="text-sm font-semibold leading-snug">{category.name}</span>

@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { MARKETPLACE_CATEGORIES, filterCategoryProducts, matchesCategory } from "./categories";
+import { MARKETPLACE_CATEGORIES, filterCategoryProducts, matchesCategory, matchesCatalogCategory, resolveCategory } from "./categories";
 
 describe("Catégories du marketplace", () => {
   test("les dix catégories demandées sont disponibles", () => {
@@ -17,5 +17,20 @@ describe("Catégories du marketplace", () => {
   });
   test("une catégorie inconnue ne montre aucun produit", () => {
     assert.deepEqual(filterCategoryProducts([{ category: "Maison" }], "inconnue"), []);
+  });
+  test("les liens des dix catégories ne montrent que leurs produits dans le catalogue", () => {
+    const products = MARKETPLACE_CATEGORIES.map((category, id) => ({ id, category: category.name }));
+    for (const [id, category] of MARKETPLACE_CATEGORIES.entries()) {
+      assert.deepEqual(products.filter((product) => matchesCatalogCategory(product.category, category.slug)), [{ id, category: category.name }]);
+    }
+  });
+  test("les liens anciens et les libellés actuels utilisent le même filtre sans mélange", () => {
+    assert.equal(resolveCategory("Électronique")?.slug, "telephones-electronique");
+    assert.equal(matchesCatalogCategory("Électronique", "telephones-electronique"), true);
+    assert.equal(matchesCatalogCategory("Maison", "maison"), true);
+    assert.equal(matchesCatalogCategory("Mode", "maison"), false);
+    assert.equal(matchesCatalogCategory("Autre", "Autre"), true);
+    assert.equal(matchesCatalogCategory("Maison", "inconnue"), false);
+    assert.equal(matchesCatalogCategory("Maison"), true);
   });
 });

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { listPublicCatalog } from "@/lib/vendor.functions";
 import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 import { useWebMCP } from "use-webmcp-tool";
+import { MARKETPLACE_CATEGORIES, matchesCatalogCategory, resolveCategory } from "@/lib/categories";
 
 type ProductSearch = { q?: string; categorie?: string };
 
@@ -19,23 +20,27 @@ export const Route = createFileRoute("/produits")({
       : {}),
   }),
   loader: () => listPublicCatalog(),
-  head: () => ({
+  head: ({ match }) => {
+    const category = match.search.categorie ? resolveCategory(match.search.categorie) : undefined;
+    const title = category ? `${category.name} — Produits Shop Crew Hub` : "Produits publiés — Shop Crew Hub";
+    const description = category ? `Découvrez les produits ${category.name} publiés par les boutiques actives de Shop Crew Hub.` : "Parcourez les produits publiés par les boutiques actives de Shop Crew Hub et ajoutez vos articles au panier.";
+    return {
     meta: [
-      { title: "Produits publiés — Shop Crew Hub" },
+      { title },
       {
         name: "description",
-        content:
-          "Parcourez les produits publiés par les boutiques actives de Shop Crew Hub et ajoutez vos articles au panier.",
+        content: description,
       },
-      { property: "og:title", content: "Produits publiés — Shop Crew Hub" },
+      { property: "og:title", content: title },
       {
         property: "og:description",
-        content: "Tous les articles actuellement disponibles sur Shop Crew Hub.",
+        content: description,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-  }),
+    };
+  },
   errorComponent: () => (
     <div className="min-h-screen">
       <SpaceNav />
@@ -54,16 +59,20 @@ function ProductsPage() {
   const { products, categories } = Route.useLoaderData();
   const search = Route.useSearch();
   const [query, setQuery] = useState(search.q ?? "");
-  const [category, setCategory] = useState(search.categorie ?? "Tout");
+  const selectedCategory = search.categorie ? resolveCategory(search.categorie) : undefined;
+  const category = selectedCategory?.slug ?? search.categorie;
+  const categoryOptions = [
+    ...MARKETPLACE_CATEGORIES.map((item) => ({ value: item.slug, name: item.name })),
+    ...categories.filter((item) => !resolveCategory(item)).map((item) => ({ value: item, name: item })),
+  ];
 
   useEffect(() => setQuery(search.q ?? ""), [search.q]);
-  useEffect(() => setCategory(search.categorie ?? "Tout"), [search.categorie]);
 
   const visible = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("fr");
     return products.filter(
       (product) =>
-        (category === "Tout" || product.category === category) &&
+        matchesCatalogCategory(product.category, category) &&
         (!normalizedQuery ||
           `${product.name} ${product.shop_name}`
             .toLocaleLowerCase("fr")
@@ -96,7 +105,7 @@ function ProductsPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-2 text-xs font-semibold uppercase text-primary">Le marché près de chez vous</p>
-            <h1 className="text-3xl font-bold">Produits publiés</h1>
+            <h1 className="text-3xl font-bold">{selectedCategory?.name ?? "Produits publiés"}</h1>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
               Découvrez les articles publiés par les boutiques actives, puis ouvrez leur fiche pour commander.
             </p>
@@ -121,16 +130,13 @@ function ProductsPage() {
           </label>
 
           <div className="mt-4 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filtrer les produits par catégorie">
-            {["Tout", ...categories].map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={item === category ? "default" : "outline"}
-                aria-pressed={item === category}
-                onClick={() => setCategory(item)}
+            {[{ value: "", name: "Tout" }, ...categoryOptions].map((item) => (
+              <Button asChild
+                key={item.value}
+                variant={item.value === (category ?? "") ? "default" : "outline"}
                 className="h-11 shrink-0 text-xs"
               >
-                {item}
+                <Link to="/produits" search={{ ...(query ? { q: query } : {}), ...(item.value ? { categorie: item.value } : {}) }} aria-current={item.value === (category ?? "") ? "page" : undefined}>{item.name}</Link>
               </Button>
             ))}
           </div>
@@ -154,17 +160,12 @@ function ProductsPage() {
                   ? "Aucun produit ne correspond à votre recherche ou à ce filtre."
                   : "Aucun produit publié pour le moment."}
               </p>
-              {products.length && (query || category !== "Tout") ? (
-                <Button
-                  type="button"
+              {products.length && (query || category) ? (
+                <Button asChild
                   variant="outline"
                   className="mt-5"
-                  onClick={() => {
-                    setQuery("");
-                    setCategory("Tout");
-                  }}
                 >
-                  Effacer la recherche et les filtres
+                  <Link to="/produits" search={{}} onClick={() => setQuery("")}>Effacer la recherche et les filtres</Link>
                 </Button>
               ) : null}
             </div>

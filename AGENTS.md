@@ -15,7 +15,7 @@ All authentication providers return through the public `/auth/callback` route, w
 
 The /auth parent must render Outlet for its callback child instead of the sign-in form, so the callback actually runs; validate the returned identity before protected navigation.
 
-Public category navigation uses a shared category-to-legacy-label mapping and exact normalized label matching, never product-name guessing, so existing product categories remain readable without database rewrites.
+Public category tiles navigate to the products route using canonical category slugs; all catalog filters resolve slugs and legacy labels through the shared category mapping with exact normalized matching, never product-name guessing, so existing products and saved links remain readable without database rewrites.
 
 Homepage and category listings reuse the same product card and existing catalog reads; popularity and promotions require actual supporting data, never inferred from stock or recency.
 
