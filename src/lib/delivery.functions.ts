@@ -21,7 +21,12 @@ const idOnly = (input: { id: string }) => {
 };
 
 async function call(
-  supabase: { rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<{ error: { message: string } | null }> },
+  supabase: {
+    rpc: (
+      fn: string,
+      args: Record<string, unknown>,
+    ) => PromiseLike<{ error: { message: string } | null }>;
+  },
   fn: Rpc,
   args: Record<string, unknown>,
 ) {
@@ -46,7 +51,9 @@ export const getCourierBoard = createServerFn({ method: "GET" })
     const rows = data ?? [];
     return {
       available: rows.filter((o) => o.courier_id === null && o.status === "preparee"),
-      mine: rows.filter((o) => o.courier_id === userId && o.status !== "livree" && o.status !== "annulee"),
+      mine: rows.filter(
+        (o) => o.courier_id === userId && o.status !== "livree" && o.status !== "annulee",
+      ),
       done: rows.filter((o) => o.courier_id === userId && o.status === "livree"),
     };
   });
@@ -54,17 +61,23 @@ export const getCourierBoard = createServerFn({ method: "GET" })
 export const courierAccept = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(idOnly)
-  .handler(({ data, context }) => call(context.supabase as never, "courier_accept_order", { _order_id: data.id }));
+  .handler(({ data, context }) =>
+    call(context.supabase as never, "courier_accept_order", { _order_id: data.id }),
+  );
 
 export const courierStart = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(idOnly)
-  .handler(({ data, context }) => call(context.supabase as never, "courier_start_delivery", { _order_id: data.id }));
+  .handler(({ data, context }) =>
+    call(context.supabase as never, "courier_start_delivery", { _order_id: data.id }),
+  );
 
 export const courierComplete = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(idOnly)
-  .handler(({ data, context }) => call(context.supabase as never, "courier_complete_delivery", { _order_id: data.id }));
+  .handler(({ data, context }) =>
+    call(context.supabase as never, "courier_complete_delivery", { _order_id: data.id }),
+  );
 
 /* ---------- Client ---------- */
 
@@ -72,22 +85,30 @@ export const submitPaymentReference = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: { id: string; reference: string }) => {
     idOnly(input);
-    if ((input.reference ?? "").trim().length < 4) throw new Error("Référence de transaction invalide");
+    if ((input.reference ?? "").trim().length < 4)
+      throw new Error("Référence de transaction invalide");
     return input;
   })
   .handler(({ data, context }) =>
-    call(context.supabase as never, "submit_payment_reference", { _order_id: data.id, _reference: data.reference }),
+    call(context.supabase as never, "submit_payment_reference", {
+      _order_id: data.id,
+      _reference: data.reference,
+    }),
   );
 
 export const cancelMyOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(idOnly)
-  .handler(({ data, context }) => call(context.supabase as never, "buyer_cancel_order", { _order_id: data.id }));
+  .handler(({ data, context }) =>
+    call(context.supabase as never, "buyer_cancel_order", { _order_id: data.id }),
+  );
 
 export const confirmReceipt = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(idOnly)
-  .handler(({ data, context }) => call(context.supabase as never, "buyer_confirm_receipt", { _order_id: data.id }));
+  .handler(({ data, context }) =>
+    call(context.supabase as never, "buyer_confirm_receipt", { _order_id: data.id }),
+  );
 
 /* ---------- Administrateur ---------- */
 
@@ -111,12 +132,18 @@ export const confirmPayment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: { id: string; reference?: string }) => idOnly(input) && input)
   .handler(({ data, context }) =>
-    call(context.supabase as never, "confirm_order_payment", { _order_id: data.id, _reference: data.reference ?? "" }),
+    call(context.supabase as never, "confirm_order_payment", {
+      _order_id: data.id,
+      _reference: data.reference ?? "",
+    }),
   );
 
 export const rejectPayment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: { id: string; cancel: boolean }) => idOnly(input) && input)
   .handler(({ data, context }) =>
-    call(context.supabase as never, "reject_order_payment", { _order_id: data.id, _cancel: Boolean(data.cancel) }),
+    call(context.supabase as never, "reject_order_payment", {
+      _order_id: data.id,
+      _cancel: Boolean(data.cancel),
+    }),
   );

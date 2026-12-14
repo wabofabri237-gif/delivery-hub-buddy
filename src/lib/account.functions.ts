@@ -33,7 +33,8 @@ export const getMyAccess = createServerFn({ method: "GET" })
       supabase.from("profiles").select("full_name, phone, city").eq("id", userId).maybeSingle(),
     ]);
 
-    if (roles.error || apps.error || profile.error) throw new Error("Impossible de charger vos accès. Réessayez.");
+    if (roles.error || apps.error || profile.error)
+      throw new Error("Impossible de charger vos accès. Réessayez.");
     return {
       userId,
       email: (context.claims as { email?: string } | undefined)?.email ?? null,
@@ -46,13 +47,22 @@ export const getMyAccess = createServerFn({ method: "GET" })
 export const checkSpaceAccess = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: { role: AppRole }) => {
-    if (!["client", "vendeur", "livreur", "admin"].includes(input.role)) throw new Error("Rôle invalide");
+    if (!["client", "vendeur", "livreur", "admin"].includes(input.role))
+      throw new Error("Rôle invalide");
     return input;
   })
   .handler(async ({ data, context }) => {
-    const { data: roles, error } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId);
+    const { data: roles, error } = await context.supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", context.userId);
     if (error) throw new Error("Impossible de vérifier vos droits. Réessayez.");
-    return { allowed: canAccessRole((roles ?? []).map((row) => row.role), data.role) };
+    return {
+      allowed: canAccessRole(
+        (roles ?? []).map((row) => row.role),
+        data.role,
+      ),
+    };
   });
 
 export const requireAdmin = createServerFn({ method: "GET" })
@@ -172,7 +182,9 @@ export const getAdminStats = createServerFn({ method: "GET" })
     if (!isAdmin) throw new Error("Accès refusé");
 
     const [profiles, roles, apps] = await Promise.all([
-      supabase.from("profiles").select("id, full_name, city, created_at", { count: "exact" })
+      supabase
+        .from("profiles")
+        .select("id, full_name, city, created_at", { count: "exact" })
         .order("created_at", { ascending: false })
         .limit(8),
       supabase.from("user_roles").select("role"),

@@ -6,9 +6,7 @@
     "type": "oauth",
     "issuer": "https://zdhqqsadqndcjyzxsdjx.supabase.co/auth/v1",
     "require_oauth_client_claim": true,
-    "accepted_audiences": [
-      "authenticated"
-    ]
+    "accepted_audiences": ["authenticated"]
   },
   "mcp": {
     "server": {

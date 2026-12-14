@@ -57,7 +57,10 @@ export const askAssistant = createServerFn({ method: "POST" })
         messages: [
           { role: "system", content: `${SYSTEM_PROMPT}\n\nCatalogue actuel :\n${catalogText}` },
           // Only the shopper's own messages are trusted; client-supplied "assistant" turns are ignored.
-          ...data.messages.filter((m) => m.role === "user").slice(-6).map((m) => ({ role: "user", content: m.content })),
+          ...data.messages
+            .filter((m) => m.role === "user")
+            .slice(-6)
+            .map((m) => ({ role: "user", content: m.content })),
         ],
       }),
     });

@@ -5,7 +5,8 @@ export function canAccessRole(roles: readonly AppRole[], required: AppRole): boo
 }
 
 export function validateNewPassword(password: string, confirmation: string): string | null {
-  if (password.length < 8 || password.length > 72) return "Le mot de passe doit contenir entre 8 et 72 caractères.";
+  if (password.length < 8 || password.length > 72)
+    return "Le mot de passe doit contenir entre 8 et 72 caractères.";
   if (password !== confirmation) return "Les mots de passe ne correspondent pas.";
   return null;
 }

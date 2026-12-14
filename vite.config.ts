@@ -11,7 +11,7 @@ import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 export default defineConfig({
   // Vercel needs its server output, not a Next.js build or static-only hosting.
   // Ordinary Lovable builds retain the existing default deployment target.
-  ...(process.env['VERCEL'] === "1" ? { nitro: { preset: "vercel" } } : {}),
+  ...(process.env["VERCEL"] === "1" ? { nitro: { preset: "vercel" } } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
@@ -65,17 +65,27 @@ export default defineConfig({
           globDirectory: "dist/client",
           globPatterns: ["**/*.{js,css,html,png,jpg,jpeg,svg,webp,woff2}"],
           navigateFallback: null,
-          navigateFallbackDenylist: [/^\/~oauth/, /^\/api\//, /^\/_serverFn\//, /^\/mcp/, /^\/\.well-known\//, /^\/\.lovable\/oauth\//, /^\/auth/],
+          navigateFallbackDenylist: [
+            /^\/~oauth/,
+            /^\/api\//,
+            /^\/_serverFn\//,
+            /^\/mcp/,
+            /^\/\.well-known\//,
+            /^\/\.lovable\/oauth\//,
+            /^\/auth/,
+          ],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
           runtimeCaching: [
             {
-              urlPattern: ({ request, url }: { request: Request; url: URL }) => request.mode === "navigate" && !/^\/(auth|mcp|\.lovable\/oauth|\.well-known)(\/|$)/.test(url.pathname),
+              urlPattern: ({ request, url }: { request: Request; url: URL }) =>
+                request.mode === "navigate" &&
+                !/^\/(auth|mcp|\.lovable\/oauth|\.well-known)(\/|$)/.test(url.pathname),
               handler: "NetworkFirst",
               options: {
                 cacheName: "html-navigations",
-                                expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 },
+                expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 },
               },
             },
             {

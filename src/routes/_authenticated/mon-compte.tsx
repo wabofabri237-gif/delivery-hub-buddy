@@ -65,17 +65,26 @@ function AccountPage() {
           )}
           <div className="mt-5 flex flex-wrap gap-2">
             {roles.includes("admin") && (
-              <Link to="/admin" className="rounded-lg border border-border bg-surface px-3 py-2 text-xs">
+              <Link
+                to="/admin"
+                className="rounded-lg border border-border bg-surface px-3 py-2 text-xs"
+              >
                 Console administrateur
               </Link>
             )}
             {roles.includes("vendeur") && (
-              <Link to="/vendeur" className="rounded-lg border border-border bg-surface px-3 py-2 text-xs">
+              <Link
+                to="/vendeur"
+                className="rounded-lg border border-border bg-surface px-3 py-2 text-xs"
+              >
                 Espace vendeur
               </Link>
             )}
             {roles.includes("livreur") && (
-              <Link to="/livreur" className="rounded-lg border border-border bg-surface px-3 py-2 text-xs">
+              <Link
+                to="/livreur"
+                className="rounded-lg border border-border bg-surface px-3 py-2 text-xs"
+              >
                 Espace livreur
               </Link>
             )}
@@ -110,7 +119,8 @@ function AccountPage() {
           ) : (
             <ul className="mt-4 space-y-3">
               {(data?.applications ?? []).map((a) => {
-                const meta = statusMeta[a.status as keyof typeof statusMeta] ?? statusMeta.en_attente;
+                const meta =
+                  statusMeta[a.status as keyof typeof statusMeta] ?? statusMeta.en_attente;
                 return (
                   <li
                     key={a.id}

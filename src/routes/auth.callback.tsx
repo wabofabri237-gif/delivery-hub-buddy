@@ -41,8 +41,9 @@ function AuthCallbackPage() {
     let verifying = false;
     let completed = false;
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
-    const callbackError = new URLSearchParams(window.location.hash.slice(1)).get("error")
-      ?? new URLSearchParams(window.location.search).get("error");
+    const callbackError =
+      new URLSearchParams(window.location.hash.slice(1)).get("error") ??
+      new URLSearchParams(window.location.search).get("error");
 
     const finish = async () => {
       if (!active || verifying || completed || callbackError) return;
@@ -78,7 +79,9 @@ function AuthCallbackPage() {
       }
     });
     if (callbackError) {
-      setMessage("Ce lien de connexion est expiré, invalide ou a été refusé. Reconnectez-vous ou renvoyez l’e-mail de confirmation.");
+      setMessage(
+        "Ce lien de connexion est expiré, invalide ou a été refusé. Reconnectez-vous ou renvoyez l’e-mail de confirmation.",
+      );
       setFailed(true);
     } else {
       void finish();
@@ -104,12 +107,17 @@ function AuthCallbackPage() {
         <div className="flex justify-center">
           <BrandLogo compact />
         </div>
-        {!failed && <div className="mx-auto mt-6 h-7 w-7 animate-spin rounded-full border-2 border-border border-t-primary" />}
+        {!failed && (
+          <div className="mx-auto mt-6 h-7 w-7 animate-spin rounded-full border-2 border-border border-t-primary" />
+        )}
         <p className="mt-4 text-sm text-muted-foreground" role="status">
           {message}
         </p>
         {failed && (
-          <Button className="mt-4" onClick={() => void navigate({ to: "/auth", search: { next }, replace: true })}>
+          <Button
+            className="mt-4"
+            onClick={() => void navigate({ to: "/auth", search: { next }, replace: true })}
+          >
             Retour à la connexion
           </Button>
         )}

@@ -18,7 +18,8 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
             : "hidden truncate font-display text-base font-bold sm:inline"
         }
       >
-        Shop <span className="text-destructive">Crew</span> <span className="text-warning">Hub</span>
+        Shop <span className="text-destructive">Crew</span>{" "}
+        <span className="text-warning">Hub</span>
       </span>
     </Link>
   );

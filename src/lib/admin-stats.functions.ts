@@ -6,7 +6,10 @@ export const getMarketplaceStats = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
-    const { data: admin, error: roleError } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
+    const { data: admin, error: roleError } = await supabase.rpc("has_role", {
+      _user_id: userId,
+      _role: "admin",
+    });
     if (roleError || !admin) throw new Error("Accès refusé");
     const count = async (q: PromiseLike<{ count: number | null; error: unknown }>) => {
       const { count: c, error } = await q;

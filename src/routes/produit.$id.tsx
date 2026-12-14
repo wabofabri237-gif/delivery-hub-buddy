@@ -59,7 +59,10 @@ function ProductFallback({ title }: { title: string }) {
         <p className="mt-2 text-sm text-muted-foreground">
           Ce produit n'existe plus ou n'est pas publié.
         </p>
-        <Link to="/" className="mint-surface mt-5 inline-block rounded-lg px-4 py-2.5 text-sm font-semibold">
+        <Link
+          to="/"
+          className="mint-surface mt-5 inline-block rounded-lg px-4 py-2.5 text-sm font-semibold"
+        >
           Retour au catalogue
         </Link>
       </main>
@@ -166,7 +169,12 @@ function ProductPage() {
                         i === active ? "border-primary" : "border-border"
                       }`}
                     >
-                      <img src={img.url} alt={img.alt} loading="lazy" className="h-full w-full object-cover" />
+                      <img
+                        src={img.url}
+                        alt={img.alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
                     </button>
                   </li>
                 ))}
@@ -292,7 +300,12 @@ function ProductPage() {
                   <Link to="/produit/$id" params={{ id: r.id }}>
                     <div className="aspect-square bg-surface/60">
                       {r.image_url && (
-                        <img src={r.image_url} alt={r.name} loading="lazy" className="h-full w-full object-cover" />
+                        <img
+                          src={r.image_url}
+                          alt={r.name}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
                       )}
                     </div>
                     <div className="p-3">

@@ -40,7 +40,10 @@ function ShopFallback({ title }: { title: string }) {
         <p className="mt-2 text-sm text-muted-foreground">
           Cette boutique n'existe pas ou n'est pas encore activée par l'administrateur.
         </p>
-        <Link to="/boutiques" className="mint-surface mt-5 inline-block rounded-lg px-4 py-2.5 text-sm font-semibold">
+        <Link
+          to="/boutiques"
+          className="mint-surface mt-5 inline-block rounded-lg px-4 py-2.5 text-sm font-semibold"
+        >
           Voir les boutiques
         </Link>
       </main>
@@ -98,25 +101,25 @@ function PublicShopPage() {
                   aria-label={`Voir la fiche de ${p.name}`}
                   className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 >
-                <div className="aspect-square bg-surface/60">
-                  {p.image_url && (
-                    <img
-                      src={p.image_url}
-                      alt={p.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  )}
-                </div>
-                <div className="p-3">
-                  <p className="truncate text-sm font-semibold">{p.name}</p>
-                  <p className="mt-0.5 text-[11px] text-muted-foreground">{p.category}</p>
-                  <p className="mt-1 text-sm font-bold text-primary">{formatFcfa(p.price)}</p>
-                  <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
-                    <ShoppingBag className="h-3 w-3" aria-hidden />
-                    {p.stock > 0 ? `${p.stock} en stock` : "Rupture de stock"}
-                  </p>
-                </div>
+                  <div className="aspect-square bg-surface/60">
+                    {p.image_url && (
+                      <img
+                        src={p.image_url}
+                        alt={p.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="p-3">
+                    <p className="truncate text-sm font-semibold">{p.name}</p>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground">{p.category}</p>
+                    <p className="mt-1 text-sm font-bold text-primary">{formatFcfa(p.price)}</p>
+                    <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <ShoppingBag className="h-3 w-3" aria-hidden />
+                      {p.stock > 0 ? `${p.stock} en stock` : "Rupture de stock"}
+                    </p>
+                  </div>
                 </Link>
               </li>
             ))}
