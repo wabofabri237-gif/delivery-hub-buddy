@@ -37,19 +37,30 @@ export function OrderActions({ order }: Props) {
           ? cancel({ data: { id: order.id } })
           : receive({ data: { id: order.id } }),
     onSuccess: (_r, kind) => {
-      toast.success(kind === "ref" ? "Référence envoyée pour vérification" : kind === "cancel" ? "Commande annulée" : "Réception confirmée, merci !");
+      toast.success(
+        kind === "ref"
+          ? "Référence envoyée pour vérification"
+          : kind === "cancel"
+            ? "Commande annulée"
+            : "Réception confirmée, merci !",
+      );
       qc.invalidateQueries({ queryKey: ["my-orders"] });
     },
     onError: (e: Error) => toast.error(e.message),
   });
 
   const mobile = order.payment_method !== "cash";
-  const awaitingPayment = mobile && order.status === "en_attente" && order.payment_status === "en_attente";
+  const awaitingPayment =
+    mobile && order.status === "en_attente" && order.payment_status === "en_attente";
 
   return (
     <div className="mt-3 grid gap-2 border-t border-border pt-3 text-xs">
       <p className="text-muted-foreground">
-        {mobile ? PAY_LABEL[order.payment_status] : order.payment_status === "confirme" ? "Payé à la livraison" : "Paiement à la livraison"}
+        {mobile
+          ? PAY_LABEL[order.payment_status]
+          : order.payment_status === "confirme"
+            ? "Payé à la livraison"
+            : "Paiement à la livraison"}
       </p>
       {awaitingPayment && (
         <div className="flex flex-wrap gap-2">
@@ -59,18 +70,30 @@ export function OrderActions({ order }: Props) {
             placeholder="ID de transaction Mobile Money"
             className="h-9 flex-1 rounded-lg border border-border bg-input/60 px-3 outline-none focus:border-primary"
           />
-          <button disabled={m.isPending} onClick={() => m.mutate("ref")} className="mint-surface rounded-lg px-3 font-semibold disabled:opacity-50">
+          <button
+            disabled={m.isPending}
+            onClick={() => m.mutate("ref")}
+            className="mint-surface rounded-lg px-3 font-semibold disabled:opacity-50"
+          >
             Envoyer
           </button>
         </div>
       )}
       {order.status === "en_attente" && order.payment_status !== "confirme" && (
-        <button disabled={m.isPending} onClick={() => m.mutate("cancel")} className="justify-self-start text-destructive underline disabled:opacity-50">
+        <button
+          disabled={m.isPending}
+          onClick={() => m.mutate("cancel")}
+          className="justify-self-start text-destructive underline disabled:opacity-50"
+        >
           Annuler la commande
         </button>
       )}
       {order.status === "livree" && !order.received_at && (
-        <button disabled={m.isPending} onClick={() => m.mutate("receive")} className="mint-surface justify-self-start rounded-lg px-3 py-2 font-semibold disabled:opacity-50">
+        <button
+          disabled={m.isPending}
+          onClick={() => m.mutate("receive")}
+          className="mint-surface justify-self-start rounded-lg px-3 py-2 font-semibold disabled:opacity-50"
+        >
           J'ai bien reçu ma commande
         </button>
       )}

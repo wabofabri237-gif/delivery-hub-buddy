@@ -33,8 +33,8 @@ function AboutPage() {
         <p className="mt-3 text-sm text-muted-foreground">
           Shop Crew Hub est une marketplace multi-vendeurs : chaque boutique gère son catalogue, ses
           prix et ses stocks, tandis que les clients commandent en quelques clics et suivent leur
-          livraison en temps réel. Les livreurs certifiés prennent en charge les commandes prêtes
-          et les mènent jusqu'à la porte du client.
+          livraison en temps réel. Les livreurs certifiés prennent en charge les commandes prêtes et
+          les mènent jusqu'à la porte du client.
         </p>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">

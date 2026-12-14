@@ -121,15 +121,21 @@ export const createOrders = createServerFn({ method: "POST" })
       .map((i) => i.variant_id)
       .filter((v): v is string => typeof v === "string" && v.length > 0);
     const variants = variantIds.length
-      ? (
+      ? ((
           await supabase
             .from("product_variants")
             .select("id, product_id, group_name, value, price_delta, stock")
             .in("id", variantIds)
-        ).data ?? []
+        ).data ?? [])
       : [];
 
-    type Line = { shop_id: string; product_id: string; name: string; unit_price: number; quantity: number };
+    type Line = {
+      shop_id: string;
+      product_id: string;
+      name: string;
+      unit_price: number;
+      quantity: number;
+    };
     const byShop = new Map<string, Line[]>();
 
     for (const item of data.items) {
@@ -188,7 +194,9 @@ export const createOrders = createServerFn({ method: "POST" })
 
       // Décrémente le stock des variantes commandées (le stock produit est géré par trigger).
       for (const item of data.items) {
-        const variant = item.variant_id ? variants.find((v) => v.id === item.variant_id) : undefined;
+        const variant = item.variant_id
+          ? variants.find((v) => v.id === item.variant_id)
+          : undefined;
         if (variant) {
           await supabase
             .from("product_variants")
@@ -220,7 +228,8 @@ export const getMyOrders = createServerFn({ method: "GET" })
 
     const shopIds = Array.from(new Set((data ?? []).map((o) => o.shop_id)));
     const shops = shopIds.length
-      ? (await supabase.from("shops").select("id, name, slug, phone").in("id", shopIds)).data ?? []
+      ? ((await supabase.from("shops").select("id, name, slug, phone").in("id", shopIds)).data ??
+        [])
       : [];
 
     return (data ?? []).map((order) => ({

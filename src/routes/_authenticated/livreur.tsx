@@ -16,8 +16,7 @@ export const Route = createFileRoute("/_authenticated/livreur")({
       { title: "Espace livreur — Shop Crew Hub" },
       {
         name: "description",
-        content:
-          "Espace livreur certifié Shop Crew Hub : courses assignées, itinéraires et gains.",
+        content: "Espace livreur certifié Shop Crew Hub : courses assignées, itinéraires et gains.",
       },
       { property: "og:title", content: "Espace livreur — Shop Crew Hub" },
       { property: "og:type", content: "website" },

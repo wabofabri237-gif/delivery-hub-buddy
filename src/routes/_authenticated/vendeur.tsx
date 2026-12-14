@@ -3,7 +3,16 @@ import { checkSpaceAccess } from "@/lib/account.functions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
-import { Store, Package, ClipboardList, Plus, Trash2, Pencil, ExternalLink, Clock } from "lucide-react";
+import {
+  Store,
+  Package,
+  ClipboardList,
+  Plus,
+  Trash2,
+  Pencil,
+  ExternalLink,
+  Clock,
+} from "lucide-react";
 import { SpaceNav } from "@/components/space-nav";
 import { Button } from "@/components/ui/button";
 import { ProductPhotoPicker } from "@/components/product-photo-picker";
@@ -260,13 +269,7 @@ function ProductsPanel({ products }: { products: ProductRow[] }) {
   );
 }
 
-function ProductForm({
-  product,
-  onDone,
-}: {
-  product: ProductRow | null;
-  onDone: () => void;
-}) {
+function ProductForm({ product, onDone }: { product: ProductRow | null; onDone: () => void }) {
   const save = useServerFn(saveProduct);
   const upload = useServerFn(uploadProductPhoto);
   const discard = useServerFn(discardProductPhoto);
@@ -285,17 +288,17 @@ function ProductForm({
       }
       try {
         return await save({
-        data: {
-          ...(product ? { id: product.id } : {}),
-          name: String(fd.get("name") ?? ""),
-          description: String(fd.get("description") ?? ""),
-          price: Number(fd.get("price") ?? 0),
-          category: String(fd.get("category") ?? "Autre"),
-          stock: Number(fd.get("stock") ?? 0),
-          image_url: imported?.url ?? product?.image_url ?? "",
-          is_published: fd.get("is_published") === "on",
-        },
-      });
+          data: {
+            ...(product ? { id: product.id } : {}),
+            name: String(fd.get("name") ?? ""),
+            description: String(fd.get("description") ?? ""),
+            price: Number(fd.get("price") ?? 0),
+            category: String(fd.get("category") ?? "Autre"),
+            stock: Number(fd.get("stock") ?? 0),
+            image_url: imported?.url ?? product?.image_url ?? "",
+            is_published: fd.get("is_published") === "on",
+          },
+        });
       } catch (e) {
         if (imported) await discard({ data: { path: imported.path } }).catch(() => {});
         throw e;
@@ -319,11 +322,7 @@ function ProductForm({
     >
       <h3 className="text-sm font-bold">{product ? "Modifier le produit" : "Nouveau produit"}</h3>
       <Field name="name" label="Nom du produit" defaultValue={product?.name} required />
-      <Field
-        name="description"
-        label="Description"
-        defaultValue={product?.description ?? ""}
-      />
+      <Field name="description" label="Description" defaultValue={product?.description ?? ""} />
       <div className="grid grid-cols-2 gap-3">
         <Field
           name="price"
@@ -354,7 +353,12 @@ function ProductForm({
           ))}
         </select>
       </label>
-      <ProductPhotoPicker file={photo} existingUrl={product?.image_url ?? null} disabled={mutation.isPending} onChange={setPhoto} />
+      <ProductPhotoPicker
+        file={photo}
+        existingUrl={product?.image_url ?? null}
+        disabled={mutation.isPending}
+        onChange={setPhoto}
+      />
       <label className="flex items-center gap-2 text-xs">
         <input
           type="checkbox"
@@ -365,21 +369,17 @@ function ProductForm({
         Publier sur ma page boutique
       </label>
 
-      {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="text-xs text-destructive">
+          {error}
+        </p>
+      )}
 
       <div className="flex gap-2 pt-1">
-        <Button
-          type="submit"
-          disabled={mutation.isPending}
-        >
+        <Button type="submit" disabled={mutation.isPending}>
           {mutation.isPending ? "Enregistrement…" : "Enregistrer"}
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={onDone}
-          disabled={mutation.isPending}
-        >
+        <Button type="button" variant="outline" onClick={onDone} disabled={mutation.isPending}>
           Annuler
         </Button>
       </div>
@@ -427,8 +427,7 @@ function OrdersPanel({ orders }: { orders: OrderRow[] }) {
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold">{o.customer_name}</p>
                 <p className="text-xs text-muted-foreground">
-                  {o.city} · {o.phone} ·{" "}
-                  {new Date(o.created_at).toLocaleDateString("fr-FR")}
+                  {o.city} · {o.phone} · {new Date(o.created_at).toLocaleDateString("fr-FR")}
                 </p>
               </div>
               <p className="text-sm font-bold text-primary">{formatFcfa(o.total)}</p>

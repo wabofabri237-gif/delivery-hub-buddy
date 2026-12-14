@@ -94,7 +94,10 @@ function CartPage() {
             <p className="mt-1 text-xs text-muted-foreground">
               Parcourez le catalogue et ajoutez vos premiers articles.
             </p>
-            <Link to="/" className="mint-surface mt-5 inline-block rounded-lg px-4 py-2.5 text-sm font-semibold">
+            <Link
+              to="/"
+              className="mint-surface mt-5 inline-block rounded-lg px-4 py-2.5 text-sm font-semibold"
+            >
               Voir le catalogue
             </Link>
           </div>
@@ -157,7 +160,11 @@ function CartPage() {
             <section className="panel p-5">
               <h2 className="text-base font-bold">Livraison &amp; paiement</h2>
               <div className="mt-4 grid gap-3">
-                <Field label="Nom complet" value={form.customer_name} onChange={set("customer_name")} />
+                <Field
+                  label="Nom complet"
+                  value={form.customer_name}
+                  onChange={set("customer_name")}
+                />
                 <Field label="Téléphone" value={form.phone} onChange={set("phone")} type="tel" />
                 <Field label="Ville" value={form.city} onChange={set("city")} />
                 <Field label="Adresse / quartier" value={form.address} onChange={set("address")} />

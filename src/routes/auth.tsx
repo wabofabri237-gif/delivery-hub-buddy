@@ -13,9 +13,12 @@ function friendlyAuthError(err: unknown): string {
     return "Le service de connexion est momentanément indisponible. Réessayez dans quelques instants.";
   }
   if (/invalid login credentials/i.test(msg)) return "E-mail ou mot de passe incorrect.";
-  if (/email not confirmed/i.test(msg)) return "Confirmez d'abord votre e-mail (vérifiez votre boîte de réception).";
-  if (/rate limit|too many requests|over_email_send_rate_limit/i.test(msg)) return "Trop de demandes. Attendez quelques minutes avant de réessayer.";
-  if (/already registered|already exists/i.test(msg)) return "Un compte existe déjà avec cet e-mail. Connectez-vous.";
+  if (/email not confirmed/i.test(msg))
+    return "Confirmez d'abord votre e-mail (vérifiez votre boîte de réception).";
+  if (/rate limit|too many requests|over_email_send_rate_limit/i.test(msg))
+    return "Trop de demandes. Attendez quelques minutes avant de réessayer.";
+  if (/already registered|already exists/i.test(msg))
+    return "Un compte existe déjà avec cet e-mail. Connectez-vous.";
   if (/provider is not enabled|unsupported provider/i.test(msg)) {
     return "Ce mode de connexion n'est pas encore activé.";
   }
@@ -96,7 +99,8 @@ function AuthPage() {
         await navigate({ to: next });
       }
     } catch (err) {
-      if (err instanceof Error && /email not confirmed/i.test(err.message)) setNeedsConfirmation(true);
+      if (err instanceof Error && /email not confirmed/i.test(err.message))
+        setNeedsConfirmation(true);
       setError(friendlyAuthError(err));
     } finally {
       setBusy(false);
@@ -134,7 +138,9 @@ function AuthPage() {
       const { error: err } = await supabase.auth.resend({
         type: "signup",
         email: email.trim(),
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
+        },
       });
       if (err) throw err;
       setInfo("Demande envoyée. Vérifiez votre boîte de réception et vos courriers indésirables.");
@@ -221,10 +227,24 @@ function AuthPage() {
               />
             </Field>
 
-            {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
-            {info && <p role="status" className="text-xs text-primary">{info}</p>}
+            {error && (
+              <p role="alert" className="text-xs text-destructive">
+                {error}
+              </p>
+            )}
+            {info && (
+              <p role="status" className="text-xs text-primary">
+                {info}
+              </p>
+            )}
             {needsConfirmation && (
-              <Button type="button" variant="link" disabled={busy} onClick={resendConfirmation} className="h-auto whitespace-normal px-0">
+              <Button
+                type="button"
+                variant="link"
+                disabled={busy}
+                onClick={resendConfirmation}
+                className="h-auto whitespace-normal px-0"
+              >
                 Renvoyer l’e-mail de confirmation
               </Button>
             )}

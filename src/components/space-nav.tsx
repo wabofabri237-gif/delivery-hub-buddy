@@ -88,7 +88,9 @@ export function SpaceNav() {
                 >
                   <UserRound className="h-4 w-4" aria-hidden />
                 </Link>
-                <Button variant="ghost" size="icon"
+                <Button
+                  variant="ghost"
+                  size="icon"
                   onClick={() => void signOut()}
                   aria-label="Se déconnecter"
                   className="grid h-9 w-9 place-items-center rounded-full border border-border bg-surface/70 text-muted-foreground"
@@ -96,7 +98,11 @@ export function SpaceNav() {
                   <LogOut className="h-4 w-4" aria-hidden />
                 </Button>
               </>
-            ) : loading ? <span className="text-xs text-muted-foreground" role="status">Connexion…</span> : (
+            ) : loading ? (
+              <span className="text-xs text-muted-foreground" role="status">
+                Connexion…
+              </span>
+            ) : (
               <Link
                 to="/auth"
                 search={{ next: "/mon-compte" }}
@@ -121,23 +127,59 @@ export function SpaceNav() {
           </label>
         </form>
 
-        <nav aria-label="Explorer Shop Crew Hub" className="mt-3 flex items-center gap-1 overflow-x-auto border-t border-border pt-3 pb-0.5">
-          <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "text-primary bg-primary/10" }}>Accueil</Link></Button>
-          <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/categories" search={{}} activeProps={{ className: "text-primary bg-primary/10" }}><LayoutGrid aria-hidden />Catégories</Link></Button>
-          <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/produits" search={{}} activeProps={{ className: "text-primary bg-primary/10" }}><PackageSearch aria-hidden />Produits</Link></Button>
-          <Button asChild variant="ghost" size="sm" className="shrink-0"><Link to="/boutiques" activeProps={{ className: "text-primary bg-primary/10" }}><Store aria-hidden />Boutiques</Link></Button>
-          <span className="mx-2 h-5 shrink-0 border-l border-border" aria-hidden />
-          {spaces.filter((space) => roles.includes(space.role)).map(({ to, label, icon: Icon }) => (
+        <nav
+          aria-label="Explorer Shop Crew Hub"
+          className="mt-3 flex items-center gap-1 overflow-x-auto border-t border-border pt-3 pb-0.5"
+        >
+          <Button asChild variant="ghost" size="sm" className="shrink-0">
             <Link
-              key={to}
-              to={to}
-              className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface/50 px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
-              activeProps={{ className: "mint-surface !text-primary-foreground" }}
+              to="/"
+              activeOptions={{ exact: true }}
+              activeProps={{ className: "text-primary bg-primary/10" }}
             >
-              <Icon className="h-3.5 w-3.5" aria-hidden />
-              {label}
+              Accueil
             </Link>
-          ))}
+          </Button>
+          <Button asChild variant="ghost" size="sm" className="shrink-0">
+            <Link
+              to="/categories"
+              search={{}}
+              activeProps={{ className: "text-primary bg-primary/10" }}
+            >
+              <LayoutGrid aria-hidden />
+              Catégories
+            </Link>
+          </Button>
+          <Button asChild variant="ghost" size="sm" className="shrink-0">
+            <Link
+              to="/produits"
+              search={{}}
+              activeProps={{ className: "text-primary bg-primary/10" }}
+            >
+              <PackageSearch aria-hidden />
+              Produits
+            </Link>
+          </Button>
+          <Button asChild variant="ghost" size="sm" className="shrink-0">
+            <Link to="/boutiques" activeProps={{ className: "text-primary bg-primary/10" }}>
+              <Store aria-hidden />
+              Boutiques
+            </Link>
+          </Button>
+          <span className="mx-2 h-5 shrink-0 border-l border-border" aria-hidden />
+          {spaces
+            .filter((space) => roles.includes(space.role))
+            .map(({ to, label, icon: Icon }) => (
+              <Link
+                key={to}
+                to={to}
+                className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface/50 px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                activeProps={{ className: "mint-surface !text-primary-foreground" }}
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden />
+                {label}
+              </Link>
+            ))}
         </nav>
       </div>
     </header>

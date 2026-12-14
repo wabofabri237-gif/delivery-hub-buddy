@@ -1,6 +1,6 @@
 # Nboashop le marché prêt de chez vous
 
-Je  veux créer un dising pour un marketplace espace client espace administrateur espace livreur
+Je veux créer un dising pour un marketplace espace client espace administrateur espace livreur
 
 This project was built with [Lovable](https://lovable.dev).
 

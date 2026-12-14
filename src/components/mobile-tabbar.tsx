@@ -24,8 +24,8 @@ export function MobileTabBar() {
             <Link
               to={to}
               activeOptions={{ exact }}
-               className="relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-               activeProps={{ className: "!text-primary bg-primary/5" }}
+              className="relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              activeProps={{ className: "!text-primary bg-primary/5" }}
             >
               <span className="relative">
                 <Icon className="h-5 w-5" aria-hidden />

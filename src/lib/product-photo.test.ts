@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { validateProductPhoto, photoMatchesType } from "./product-photo";
 
 test("les photos JPG, PNG et WebP sont acceptées", () => {
-  for (const type of ["image/jpeg", "image/png", "image/webp"]) assert.doesNotThrow(() => validateProductPhoto({ size: 1024, type }));
+  for (const type of ["image/jpeg", "image/png", "image/webp"])
+    assert.doesNotThrow(() => validateProductPhoto({ size: 1024, type }));
 });
 test("les photos dépassant 10 Mo sont refusées", () => {
   assert.throws(() => validateProductPhoto({ size: 10 * 1024 * 1024 + 1, type: "image/jpeg" }));
