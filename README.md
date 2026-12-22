@@ -16,6 +16,23 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
+## Synchronisation des migrations Supabase
+
+L’application utilise déjà le projet Supabase `zdhqqsadqndcjyzxsdjx`. Le workflow
+`.github/workflows/supabase-migrations.yml` applique les migrations en attente
+à ce projet après un push sur `main` qui modifie `supabase/migrations/` ou
+`supabase/config.toml`. Il peut aussi être lancé manuellement depuis l’onglet
+**Actions** de GitHub.
+
+Avant le premier déploiement, ajoute ces secrets dans
+**Settings → Secrets and variables → Actions** du dépôt :
+
+- `SUPABASE_ACCESS_TOKEN` : un access token Supabase.
+- `SUPABASE_DB_PASSWORD` : le mot de passe de la base de données du projet.
+
+Ne mets pas ces valeurs dans le dépôt ni dans le code. Le workflow échoue
+explicitement si l’un des secrets manque.
+
 ## Deployment on Vercel
 
 Shop Crew Hub is a TanStack Start web application, not a Next.js project.
